@@ -106,6 +106,25 @@
         100% { transform: translate(0, 0) skew(0deg); }
     }
 
+
+    /* BLINKING ARTEFACT NUM TYPING */
+
+    .afact-num {
+        display: flex;
+        align-items: left;
+        justify-content: left;
+        transition: opacity 0.9s ease;
+    }
+    .afact-num.fade {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+
+    /* YELLOW DOOR */
+    
+
+
     
 </style>
 
@@ -113,17 +132,42 @@
 
 
 <body>
-
+    <!-- this for the init static screen -->
     <div class="static-screen" id="static-screen">
         <div class="static-noise"></div>
         <div class="warning-text">DONT OPEN THE YELLOW DOOR</div>
     </div>
 
+    
+    <!-- static scrn gone, typing in the artefact nnum -->
+    <div class="afact-num" id="afact-num">
+        <p>> Artefact number:<br>
+        > #<span class="auto-type"></span></p>
+    </div>
+
+
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+
     <script>
         const st_screen = document.getElementById("static-screen");
+        const afn = document.getElementById("afact-num");
 
         setTimeout(() => {
-            st_screen.classList.add("fade");
+            st_screen.classList.add("fade"); //gets rid of static
+
+            //should hopefully start typing only once the static is faded? 
+            var t = new Typed(".auto-type", {
+                strings: ["", "", "0262512"],
+                typeSpeed: 300,
+                startDelay: 1000,
+                //cursorChar: "█", //idk about this one? 
+
+                onComplete: () => {
+                    setTimeout(() => {
+                        afn.classList.add("fade"); //fade out words
+                    }, 1500);
+                }
+            });
         }, 2500);
     </script>
 
