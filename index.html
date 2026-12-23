@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="veiwport" content="width=device-width, initial-scale=1.0">
+    <title>Artefact #0262512</title>
+
+</head>
+<body>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        background: #080705;
+        color: #eab308;
+        font-family: "Courier New", Courier, monospace;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    /* static screen itself */
+    .static-screen {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        text-align: center;
+        background: #080705;
+        transition: opacity 0.9s ease;
+    }
+
+    .static-screen.fade {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* the horrible tv spidery static but sogftened cuz ily */
+    .static-noise {
+        position: absolute;
+        inset: -50%;
+        width: 200%;
+        height: 200%;
+        background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.02) 0px,
+            rgba(255, 255, 255, 0.02) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        radial-gradient(rgba(234, 179, 8, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+        background-size: 100% 4px, 8px 8px, 6px 6px;
+        background-position: 0 0, 0 0, 2px 2px;
+        animation: snowJitter 2.5s ease-in-out infinite alternate;
+        pointer-events: none;
+    }
+
+    @keyframes snowJitter {
+      0%   { transform: translate(0, 0); }
+      50%  { transform: translate(-4px, 3px); }
+      100% { transform: translate(4px, -3px); }
+    }
+
+    /* text */
+    @font-face {
+        font-family: kola; 
+        src: url("fonts/Kola_Complete/Fonts/WEB/fonts/Kola-Regular.woff"); 
+    }
+
+    .warning-text {
+        position: relative;
+        z-index: 2;
+        font-family: kola;
+        font-size: clamp(1.4rem, 5.5vw, 2.3rem);
+        font-weight: bold;
+        letter-spacing: 0.14em;
+        color: #eab308;
+        text-shadow:
+            1px 0 rgba(239, 68, 68, 0.85),
+            -1px 0 rgba(56, 189, 248, 0.8),
+            0 0 20px rgba(234, 179, 8, 0.65);
+        animation:
+            popup 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards,
+            glitch 0.35s ease-in-out infinite;
+        user-select: none;
+    }
+
+    @keyframes popup {
+        0%   { opacity: 0; transform: scale(0.82); filter: blur(4px); }
+        70%  { opacity: 1; transform: scale(1.03); filter: blur(0); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes glitch {
+        0%   { transform: translate(0, 0) skew(0deg); }
+        20%  { transform: translate(-2px, 1px) skew(-3deg);  }
+        40%  { transform: translate(2px, -1px) skew(2deg); }
+        60%  { transform: translate(-1px, -2px) skew(0deg); }
+        80%  { transform: translate(1px, 1px) skew(-1.5deg); }
+        100% { transform: translate(0, 0) skew(0deg); }
+    }
+
+    
+</style>
+
+</head>
+
+
+<body>
+
+    <div class="static-screen" id="static-screen">
+        <div class="static-noise"></div>
+        <div class="warning-text">DONT OPEN THE YELLOW DOOR</div>
+    </div>
+
+    <script>
+        const st_screen = document.getElementById("static-screen");
+
+        setTimeout(() => {
+            st_screen.classList.add("fade");
+        }, 2500);
+    </script>
+
+</body>
+</html>
