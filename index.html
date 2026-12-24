@@ -63,9 +63,9 @@
     }
 
     @keyframes snowJitter {
-      0%   { transform: translate(0, 0); }
-      50%  { transform: translate(-4px, 3px); }
-      100% { transform: translate(4px, -3px); }
+        0%   { transform: translate(0, 0); }
+        50%  { transform: translate(-4px, 3px); }
+        100% { transform: translate(4px, -3px); }
     }
 
     /* text */
@@ -118,11 +118,11 @@
         z-index: 10; 
         background: #080705;
         transition: opacity 0.9s ease;
-        padding: 20rem;
+        /*padding: 20rem;*/
     }
     .afact-num.fade {
-      opacity: 0;
-      pointer-events: none;
+        opacity: 0;
+        pointer-events: none;
     }
 
 
@@ -130,12 +130,20 @@
     .scene {
         position: fixed;
         inset: 0;
-        display: flex;
+        display:flex;
         align-items: center;
         justify-content: center;
         padding: 1.25rem;
         perspective: 1200px;
         z-index: 1;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 2.3s ease;
+    }
+
+    .scene.fade-in {
+        opacity: 1;
+        pointer-events: auto;
     }
 
     .frame {
@@ -232,7 +240,7 @@
 
     <!-- door time!
     perhaps add some tape to the corners if have time later -->
-    <div class="scene">
+    <div class="scene" id="scene">
         <div class="frame" id="frame">
             <div class="door" id="door" role="button" tabindex="0" aria-label="open door">
                 <img class="note" src="imgs/note.jpg" alt="artefact storage note" />
@@ -250,6 +258,7 @@
         const afn = document.getElementById("afact-num");
         const frame = document.getElementById("frame");
         const door = document.getElementById("door");
+        const scene = document.getElementById("scene");
 
         setTimeout(() => {
             st_screen.classList.add("fade"); //gets rid of static
@@ -265,6 +274,9 @@
                     setTimeout(() => {
                         afn.classList.add("fade"); //fade out words
                     }, 1500);
+                    setTimeout(() => {
+                        scene.classList.add("fade-in")
+                    }, 2200);
                 }
             });
         }, 2500);
