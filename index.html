@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="veiwport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artefact #0262512</title>
 
 </head>
@@ -25,6 +25,7 @@
     .static-screen {
         position: fixed;
         inset: 0;
+        z-index: 20;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -113,7 +114,11 @@
         display: flex;
         align-items: left;
         justify-content: left;
+        position: relative; 
+        z-index: 10; 
+        background: #080705;
         transition: opacity 0.9s ease;
+        padding: 20rem;
     }
     .afact-num.fade {
       opacity: 0;
@@ -122,7 +127,86 @@
 
 
     /* YELLOW DOOR */
+    .scene {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem;
+        perspective: 1200px;
+        z-index: 1;
+    }
+
+    .frame {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        min-height: 540px;
+        border: 3px solid #eab308;
+        background: #14120e;
+        box-shadow: 0 0 40px rgba(234, 179, 8, 0.18);
+        overflow: hidden;
+    }
+
+    .door {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(145deg, #eab308 0%, #ca8a04 100%);
+        color: #14120e;
+        padding: 1.5rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+        transform-origin: left center;
+        transition: 
+            transform 3.3s cubic-bezier(0.4, 0, 0.2, 1), 
+            opacity 0.4s ease 2.3s;
+        user-select: none;
+    }
+
+    .frame.open .door {
+        transform: rotateY(-105deg);
+        pointer-events: none;
+        opacity: 0;
+    }
+
+
+    .note {
+        width: calc(100% - 2.4rem); 
+        max-height: 360px;
+        object-fit: contain;
+        align-self: flex-start;
+        transform: rotate(-1.5deg);
+        filter: drop-shadow(3px 5px 10px rgba(0, 0, 0, 0.4));
+    }
+
+
+    .knob {
+        position: absolute;
+        right: 1.1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #14120e;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    }
+
     
+    .opendoor {
+        align-self: flex-start;
+        font-weight: bold;
+        font-size: 0.6rem;
+        letter-spacing: 0.06em;
+        background: rgba(20, 18, 14, 0.12);
+        padding: 0.45rem 0.75rem
+    }
+
+
+
 
 
     
@@ -146,11 +230,26 @@
     </div>
 
 
-    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <!-- door time!
+    perhaps add some tape to the corners if have time later -->
+    <div class="scene">
+        <div class="frame" id="frame">
+            <div class="door" id="door" role="button" tabindex="0" aria-label="open door">
+                <img class="note" src="imgs/note.jpg" alt="artefact storage note" />
+                <div class="knob" title="doorknob"></div>
+                <span class="opendoor">click...?</span>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script> <!-- the typing animation -->
 
     <script>
         const st_screen = document.getElementById("static-screen");
         const afn = document.getElementById("afact-num");
+        const frame = document.getElementById("frame");
+        const door = document.getElementById("door");
 
         setTimeout(() => {
             st_screen.classList.add("fade"); //gets rid of static
@@ -169,6 +268,11 @@
                 }
             });
         }, 2500);
+
+
+        door.addEventListener("click", () => {
+            frame.classList.add("open");
+        });
     </script>
 
 </body>
