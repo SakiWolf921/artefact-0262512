@@ -262,7 +262,7 @@
     .flatlay-img img {
         width: 100%;
         height: 100%;
-        object-fit: contain; /* Keeps your entire spiral flatlay uncropped on mobile & desktop */
+        object-fit: contain; 
         display: block;
         background: #0b0a08;
     }
@@ -284,6 +284,24 @@
         background: transparent;
         color: #eab308;
     }
+
+    .mute-btn {
+        align-self: flex-start;
+        background: #eab308;
+        color: #080705;
+        font-family: "Courier New", Courier, monospace;
+        padding: 7px;
+        font-size: 0.6rem;
+    }
+
+    .title-block {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+
     
 </style>
 
@@ -293,7 +311,7 @@
 <body>
     <!-- this for the init static screen -->
     <div class="static-screen" id="static-screen">
-        <div class="static-noise"></div>
+        <div class="static-noise"></div>        
         <div class="warning-text">DONT OPEN THE YELLOW DOOR</div>
     </div>
 
@@ -311,8 +329,15 @@
         <div class="frame" id="frame">
 
             <!-- in thw door -->
+            <audio id="music">
+                <source src="audio/flowers.mp3" type="audio/mpeg">
+            </audio>
+
             <div class="inside">
-                <div class="img-title">ARTEFACT #0262512 RECOVERED</div>
+                <div class="title-block">
+                    <button class="mute-btn" onclick="mute()" id="mute-btn">mute</button>
+                    <div class="img-title">ARTEFACT #0262512 RECOVERED</div>
+                </div>
 
                 <a class="flatlay-img" href="imgs/flatlay.jpg" download target="_blank" rel="noopener">
                     <img src="imgs/flatlay.jpg" alt="artefact #0262512 flatlay" />
@@ -365,9 +390,23 @@
         }, 2500);
 
 
+        var audio = document.getElementById("music");
         door.addEventListener("click", () => {
             frame.classList.add("open");
+            audio.play();
         });
+
+        function mute() {
+            var x = document.getElementById("mute-btn");
+            if (x.innerHTML === "mute") {
+                x.innerHTML = "unmute";
+                audio.pause();
+            } else {
+                x.innerHTML = "mute";
+                audio.play();
+            }
+        } 
+
     </script>
 
 </body>
